@@ -24,16 +24,18 @@
 
   .scribble path {
     fill: none;
-    stroke: #222;         /* circle color: try #222 for pencil-black, or any color you like */
+    stroke: #e5533d;         /* circle color: try #222 for pencil-black, or any color you like */
     stroke-width: 2.5;       /* line thickness */
     stroke-linecap: round;
-    stroke-dasharray: 1;     /* these two lines hide the line until hover... */
+    stroke-dasharray: 1 1;   /* these two lines hide the line until hover... */
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset 0.5s ease-out;  /* ...and this is the drawing speed */
+    opacity: 0;              /* fully invisible when not hovered, so no stray bits show */
+    transition: stroke-dashoffset 0.5s ease-out, opacity 0.15s;  /* 0.5s = drawing speed */
   }
 
   nav a:hover .scribble path {
     stroke-dashoffset: 0;    /* on hover, the line draws itself in */
+    opacity: 1;
   }
 </style>
   
@@ -101,7 +103,7 @@
   document.querySelectorAll('nav a').forEach((link) => {
     link.insertAdjacentHTML('beforeend',
       '<svg class="scribble" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
-        '<path d="' + scribblePath + '" pathLength="1" vector-effect="non-scaling-stroke"/>' +
+        '<path d="' + scribblePath + '" pathLength="1"/>' +
       '</svg>');
   });
 </script>
