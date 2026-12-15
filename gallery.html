@@ -1,95 +1,56 @@
+<!DOCTYPE html>
+<!--
+  gallery.html: your ARTWORK page.
+  Each piece of art "hangs" on the page like a sheet of paper taped to the wall.
+  Hover over a piece and little label strips pop out (like "Graphite", "Watercolor").
+
+  The only part you normally edit is between
+  "YOUR ARTWORK STARTS HERE" and "YOUR ARTWORK ENDS HERE" further down.
+-->
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home | Your Name</title>
+  <title>Gallery | Your Name</title>
 
- <style>
-  nav a {
-    position: relative;      /* lets the circle sit on top of the link */
-    padding: 0.4em 0.8em;    /* room around the word for the circle */
-  }
+  <style>
+    /* ===== NAV SCRIBBLE CIRCLE (hover a menu link) ===== */
+    nav a {
+      position: relative;      /* lets the circle sit on top of the link */
+      padding: 0.4em 0.8em;    /* room around the word for the circle */
+    }
+    .scribble {
+      position: absolute;
+      inset: -30% -18%;        /* how far the circle reaches past the word (bigger = looser circle) */
+      width: 136%;
+      height: 160%;
+      pointer-events: none;    /* never blocks clicks */
+      overflow: visible;
+    }
+    .scribble path {
+      fill: none;
+      stroke: #222;            /* circle color: pencil-black. Try #e5533d for red */
+      stroke-width: 2.5;       /* line thickness */
+      stroke-linecap: round;
+      stroke-dasharray: 1 1;   /* these two lines hide the line until hover... */
+      stroke-dashoffset: 1;
+      opacity: 0;              /* fully invisible when not hovered */
+      transition: stroke-dashoffset 0.5s ease-out, opacity 0.15s;  /* 0.5s = drawing speed */
+    }
+    nav a:hover .scribble path {
+      stroke-dashoffset: 0;    /* on hover, the line draws itself in */
+      opacity: 1;
+    }
 
-  .scribble {
-    position: absolute;
-    inset: -30% -18%;        /* how far the circle reaches past the word (bigger = looser circle) */
-    width: 136%;
-    height: 160%;
-    pointer-events: none;    /* never blocks clicks */
-    overflow: visible;
-  }
-
-  .scribble path {
-    fill: none;
-    stroke: #222;         /* circle color: try #222 for pencil-black, or any color you like */
-    stroke-width: 2.5;       /* line thickness */
-    stroke-linecap: round;
-    stroke-dasharray: 1 1;   /* these two lines hide the line until hover... */
-    stroke-dashoffset: 1;
-    opacity: 0;              /* fully invisible when not hovered, so no stray bits show */
-    transition: stroke-dashoffset 0.5s ease-out, opacity 0.15s;  /* 0.5s = drawing speed */
-  }
-
-  nav a:hover .scribble path {
-    stroke-dashoffset: 0;    /* on hover, the line draws itself in */
-    opacity: 1;
-  }
-</style>
-  
-</head>
-
-<div id="mouse-shadow" style="position:fixed; top:0; left:0; width:24px; height:24px; pointer-events:none; z-index:9999; opacity:0; transition:opacity 0.2s; filter:blur(1px);">
-  <!-- pointer-events:none → the shadow never blocks clicks
-       position:fixed     → positioned relative to the screen, not the page
-       filter:blur(2px)   → softens the edges so it looks like a shadow -->
-  <svg width="24" height="24" viewBox="0 0 24 24">
-    <!-- An arrow shape that matches the standard mouse pointer -->
-    <path d="M2 2 L2 19 L6.5 14.5 L9.5 21 L12.5 19.7 L9.5 13.3 L16 13.3 Z" fill="rgba(0, 0, 0, 0.35)"/>
-    <!-- rgba(0,0,0,0.35) → black at 35% strength. Raise for darker, lower for lighter -->
-  </svg>
-</div>
-
-<script>
-  // Grab the shadow so we can move it
-  const shadow = document.getElementById('mouse-shadow');
-
-  // How far the shadow sits from the pointer, in pixels
-  const offsetX = 4;  // to the right
-  const offsetY = 5;  // downward
-
-  // Every time the mouse moves, put the shadow under it
-  document.addEventListener('mousemove', (e) => {
-    shadow.style.transform = `translate(${e.clientX + offsetX}px, ${e.clientY + offsetY}px)`;
-    shadow.style.opacity = '1';
-  });
-
-  // Hide the shadow when the mouse leaves the window
-  document.addEventListener('mouseleave', () => {
-    shadow.style.opacity = '0';
-  });
-
-  // Phones and tablets have no mouse, so remove it there
-  if (window.matchMedia('(hover: none)').matches) {
-    shadow.remove();
-  }
-</script>
-
-  
-<body style="margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Helvetica, sans-serif; background:#F2FOEF; color:#222;">
-
-  <nav style="display:flex; justify-content:center; gap:6%; padding:2% 5%;">
-    <a href="index.html" style="text-decoration:none; color:inherit;">Home</a>
-    <a href="gallery.html" style="text-decoration:none; color:inherit;">Gallery</a>
-    <a href="about.html" style="text-decoration:none; color:inherit;">About me</a>
-  </nav>
-
-<style>
     /* ===== THE ROWS OF ART ===== */
     .gallery {
       display: grid;
       grid-template-columns: repeat(3, 1fr);  /* 3 pieces per row on big screens */
-      gap: clamp(30px, 5vw, 70px);            /* space between pieces */
-      width: 85%;
-      max-width: 1100px;
+      column-gap: clamp(50px, 8vw, 130px);    /* space between pieces, side to side */
+      row-gap: clamp(60px, 9vw, 140px);       /* space between rows */
+      align-items: start;
+      width: 88%;
+      max-width: 1200px;
       margin: 3% auto 8%;
     }
     /* medium screens (small laptops, tablets): 2 per row */
@@ -101,6 +62,22 @@
       .gallery { grid-template-columns: 1fr; }
     }
 
+    /* ===== SCATTERING =====
+       Each piece gets nudged down/sideways and sized a little differently, so the wall
+       looks hand-hung instead of a neat grid. The pattern repeats every 6 pieces.
+       margin-top = pushes it down, margin-left/right = nudges it sideways,
+       width = how big it is compared to its spot. Change the numbers to rearrange. */
+    .paper:nth-child(6n+1) { margin-top: 0;   margin-left: 0;   width: 92%; }
+    .paper:nth-child(6n+2) { margin-top: 18%; margin-left: 8%;  width: 85%; }
+    .paper:nth-child(6n+3) { margin-top: 6%;  margin-left: 4%;  width: 96%; }
+    .paper:nth-child(6n+4) { margin-top: 10%; margin-left: 10%; width: 88%; }
+    .paper:nth-child(6n+5) { margin-top: -4%; margin-left: 0;   width: 94%; }
+    .paper:nth-child(6n+6) { margin-top: 20%; margin-left: 6%;  width: 84%; }
+    /* on phones, line them up again so nothing runs off the screen */
+    @media (max-width: 520px) {
+      .gallery .paper { margin-top: 0; margin-left: auto; margin-right: auto; width: 90%; }
+    }
+
     /* ===== ONE SHEET OF PAPER ===== */
     .paper {
       position: relative;
@@ -108,15 +85,15 @@
       background: white;
       padding: 4%;                       /* the white paper border: bigger = thicker border */
       padding-bottom: 12%;               /* extra paper at the bottom, like a print */
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18),
-                  0 2px 4px rgba(0, 0, 0, 0.12);   /* the shadow behind the paper */
+      box-shadow: 16px 16px 4px rgba(0, 0, 0, 0.12);   /* the shadow behind the paper:
+                                                          16px right, 16px down, 4px blur (0px = razor sharp),
+                                                          0.12 = darkness (lower = lighter) */
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     /* hovering: the paper lifts off the wall a little */
     .paper:hover {
       transform: translateY(-6px);
-      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.22),
-                  0 4px 8px rgba(0, 0, 0, 0.12);
+      box-shadow: 22px 24px 5px rgba(0, 0, 0, 0.11);   /* shadow moves further out as the paper lifts */
       z-index: 2;
     }
 
@@ -215,17 +192,23 @@
       transform: scale(1);
     }
   </style>
-
-  <!-- If you use the scribble circle (nav-scribble-circle.html), paste its PART 1 here -->
 </head>
 
-<body style="margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Verdana, sans-serif; background:hsl(191, 100%, 94%); color:#222;">
+<body style="margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Helvetica, sans-serif; background:#F2F0EF; color:#222;">
+
+  <!-- ===== MOUSE SHADOW (a soft shadow that follows the pointer) ===== -->
+  <div id="mouse-shadow" style="position:fixed; top:0; left:0; width:24px; height:24px; pointer-events:none; z-index:9999; opacity:0; transition:opacity 0.2s; filter:blur(1px);">
+    <svg width="24" height="24" viewBox="0 0 24 24">
+      <!-- rgba(0,0,0,0.35) = black at 35% strength. Raise for darker, lower for lighter -->
+      <path d="M2 2 L2 19 L6.5 14.5 L9.5 21 L12.5 19.7 L9.5 13.3 L16 13.3 Z" fill="rgba(0, 0, 0, 0.35)"/>
+    </svg>
+  </div>
 
   <!-- ===== MENU (same as your other pages) ===== -->
-  <nav style="display:flex; justify-content:center; gap:6%; padding:3% 0 1%;">
+  <nav style="display:flex; justify-content:center; gap:6%; padding:2% 5%;">
     <a href="index.html" style="text-decoration:none; color:inherit;">Home</a>
     <a href="gallery.html" style="text-decoration:none; color:inherit;">Gallery</a>
-    <a href="about.html" style="text-decoration:none; color:inherit;">About</a>
+    <a href="about.html" style="text-decoration:none; color:inherit;">About me</a>
   </nav>
 
   <!-- EDIT: page heading -->
@@ -312,21 +295,40 @@
 
   </main>
 
-  
+  <!-- ===== SCRIPTS: scribble circle + mouse shadow ===== -->
   <script>
-  // The wobbly hand-drawn loop. It overshoots where it started, like a real pen scribble.
-  const scribblePath =
-    'M 50 3 C 85 2, 98 12, 95 22 C 92 34, 60 38, 40 37 ' +
-    'C 15 36, 2 28, 4 18 C 6 8, 30 3, 58 5 C 70 6, 80 8, 84 11';
+    // --- Scribble circle: the wobbly hand-drawn loop, added to every menu link ---
+    const scribblePath =
+      'M 50 3 C 85 2, 98 12, 95 22 C 92 34, 60 38, 40 37 ' +
+      'C 15 36, 2 28, 4 18 C 6 8, 30 3, 58 5 C 70 6, 80 8, 84 11';
 
-  // Add the circle to every link in your nav
-  document.querySelectorAll('nav a').forEach((link) => {
-    link.insertAdjacentHTML('beforeend',
-      '<svg class="scribble" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
-        '<path d="' + scribblePath + '" pathLength="1"/>' +
-      '</svg>');
-  });
-</script>
-  
+    document.querySelectorAll('nav a').forEach((link) => {
+      link.insertAdjacentHTML('beforeend',
+        '<svg class="scribble" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
+          '<path d="' + scribblePath + '" pathLength="1"/>' +
+        '</svg>');
+    });
+
+    // --- Mouse shadow ---
+    const shadow = document.getElementById('mouse-shadow');
+    const offsetX = 4;  // how far right of the pointer, in pixels
+    const offsetY = 5;  // how far below the pointer, in pixels
+
+    // Every time the mouse moves, put the shadow under it
+    document.addEventListener('mousemove', (e) => {
+      shadow.style.transform = `translate(${e.clientX + offsetX}px, ${e.clientY + offsetY}px)`;
+      shadow.style.opacity = '1';
+    });
+
+    // Hide the shadow when the mouse leaves the window
+    document.addEventListener('mouseleave', () => {
+      shadow.style.opacity = '0';
+    });
+
+    // Phones and tablets have no mouse, so remove it there
+    if (window.matchMedia('(hover: none)').matches) {
+      shadow.remove();
+    }
+  </script>
 </body>
-
+</html>
