@@ -82,6 +82,33 @@
     <a href="about.html" style="text-decoration:none; color:inherit;">About me</a>
   </nav>
 
+<div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:5%; max-width:900px; margin:0 auto;">
+
+  <!-- Your photo. Change the file name to match your picture in the images folder.
+       Delete border-radius:50%; for a square photo instead of a circle. -->
+  <img src="images/portrait.jpg" alt="Photo of Karen"
+       style="width:clamp(180px, 30%, 300px); aspect-ratio:1; object-fit:cover;">
+
+  <!-- Your text, lined up on the left -->
+  <div style="flex:1; min-width:250px; text-align:left;">
+    <p style="font-size:clamp(1.1rem, 2.5vw, 1.4rem); line-height:1.5;">
+      Hi, I'm Karen. Thanks for stopping by to see what I've been up to.
+    </p>
+
+    <!-- Icon links. Replace YOUR-PROFILE with the end of your LinkedIn URL. -->
+    <div style="display:flex; gap:1rem; margin-top:1rem;">
+      <a href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" aria-label="LinkedIn" style="color:inherit;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a href="mailto:chen.karen.kc@gmail.com" aria-label="Email" style="color:inherit;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+      </a>
+    </div>
+
+  </div>
+
+</div>
+  
   <script>
   // The wobbly hand-drawn loop. It overshoots where it started, like a real pen scribble.
   const scribblePath =
@@ -100,5 +127,4 @@
 </body>
   
   
-<p>I'm an artist based in San Jose, CA. Exploring with different mediums. </p>
-<p>Contact: you@example.com</p>
+
