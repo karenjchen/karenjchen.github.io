@@ -82,6 +82,237 @@
     <a href="about.html" style="text-decoration:none; color:inherit;">About me</a>
   </nav>
 
+<style>
+    /* ===== THE ROWS OF ART ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);  /* 3 pieces per row on big screens */
+      gap: clamp(30px, 5vw, 70px);            /* space between pieces */
+      width: 85%;
+      max-width: 1100px;
+      margin: 3% auto 8%;
+    }
+    /* medium screens (small laptops, tablets): 2 per row */
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    /* phones: 1 per row, so the art isn't tiny */
+    @media (max-width: 520px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+
+    /* ===== ONE SHEET OF PAPER ===== */
+    .paper {
+      position: relative;
+      margin: 0;
+      background: white;
+      padding: 4%;                       /* the white paper border: bigger = thicker border */
+      padding-bottom: 12%;               /* extra paper at the bottom, like a print */
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18),
+                  0 2px 4px rgba(0, 0, 0, 0.12);   /* the shadow behind the paper */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    /* hovering: the paper lifts off the wall a little */
+    .paper:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.22),
+                  0 4px 8px rgba(0, 0, 0, 0.12);
+      z-index: 2;
+    }
+
+    /* the strip of shiny clear tape holding the paper up */
+    .paper::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      width: 34%;
+      height: 28px;
+      transform: translateX(-50%) rotate(-2deg);   /* the tape is a little crooked, like real tape. Change -2deg to 0deg for perfectly straight */
+      /* see-through tape with a shiny streak of light across it */
+      background: linear-gradient(105deg,
+                  rgba(255, 255, 255, 0.25) 0%,
+                  rgba(255, 255, 255, 0.25) 35%,
+                  rgba(255, 255, 255, 0.75) 45%,   /* the shine */
+                  rgba(255, 255, 255, 0.25) 55%,
+                  rgba(255, 255, 255, 0.35) 100%);
+      border-left: 1px dashed rgba(255, 255, 255, 0.6);   /* torn-looking tape ends */
+      border-right: 1px dashed rgba(255, 255, 255, 0.6);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08),
+                  inset 0 0 0 1px rgba(255, 255, 255, 0.35);   /* faint edge so you can see the clear tape */
+      backdrop-filter: blur(0.5px);
+      z-index: 3;
+    }
+
+    .paper img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;      /* all pictures the same shape. Delete this line to keep each photo's own shape */
+      object-fit: cover;
+    }
+
+    /* the title written on the bottom of the paper */
+    .paper figcaption {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: 3%;
+      font-size: clamp(12px, 1.2vw, 15px);
+      text-align: center;
+    }
+
+    /* ===== THE POP-UP LABEL STRIPS ===== */
+    .tags {
+      position: absolute;
+      inset: 0;                   /* the strips use the whole paper as their area */
+      pointer-events: none;       /* strips never block clicks */
+    }
+    .tags span {
+      position: absolute;
+      background: white;          /* strip color */
+      color: #222;                /* text color */
+      font-size: clamp(11px, 1vw, 13px);
+      padding: 4px 12px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      opacity: 0;                 /* hidden until you hover */
+      transform: scale(0.7);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .paper:hover .tags span {
+      opacity: 1;
+      transform: scale(1);
+    }
+    /* WHERE EACH STRIP SITS, scattered around the paper's edges.
+       1st label: top left, 2nd: right side, 3rd: bottom left, 4th: top right.
+       Change the % numbers to move them. */
+    .tags span:nth-child(1) { top: 8%;     left: -8%; }
+    .tags span:nth-child(2) { top: 45%;    right: -10%; transition-delay: 0.06s; }
+    .tags span:nth-child(3) { bottom: 16%; left: -6%;   transition-delay: 0.12s; }
+    .tags span:nth-child(4) { top: 20%;    right: -8%;  transition-delay: 0.18s; }
+    /* optional accent color: add class="red" to a strip, e.g. <span class="red">Sold</span> */
+    .tags span.red { background: #e5533d; color: white; }
+
+    /* ===== POP-UP CLOSE-UP PHOTO (for a piece that shows a detail shot instead of labels) ===== */
+    .paper .closeup {
+      position: absolute;
+      right: -12%;                /* pokes out past the right edge of the paper */
+      bottom: 6%;
+      width: 55%;                 /* size of the close-up: bigger % = bigger photo */
+      aspect-ratio: 1 / 1;        /* square close-up */
+      object-fit: cover;
+      background: white;
+      padding: 3%;                /* white paper border around the close-up */
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      opacity: 0;                 /* hidden until you hover */
+      transform: scale(0.8);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .paper:hover .closeup {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+
+  <!-- If you use the scribble circle (nav-scribble-circle.html), paste its PART 1 here -->
+</head>
+
+<body style="margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Verdana, sans-serif; background:hsl(191, 100%, 94%); color:#222;">
+
+  <!-- ===== MENU (same as your other pages) ===== -->
+  <nav style="display:flex; justify-content:center; gap:6%; padding:3% 0 1%;">
+    <a href="index.html" style="text-decoration:none; color:inherit;">Home</a>
+    <a href="gallery.html" style="text-decoration:none; color:inherit;">Gallery</a>
+    <a href="about.html" style="text-decoration:none; color:inherit;">About</a>
+  </nav>
+
+  <!-- EDIT: page heading -->
+  <h1 style="text-align:center; font-size:clamp(28px, 4vw, 48px); margin:3% 0 0;">Gallery</h1>
+
+  <main class="gallery">
+
+    <!-- ========== YOUR ARTWORK STARTS HERE ==========
+         Each <figure> ... </figure> block is ONE piece of art.
+
+         TO ADD A PIECE: copy a whole block (from <figure> to </figure>),
+         paste it where you want it, then change:
+           src="images/..."   the picture's file name in your images folder
+           alt="..."          a short description (helps blind visitors and Google)
+           the <span> lines   your pop-up labels: change the words, add more, or delete some
+           figcaption         the title written on the paper
+
+         WANT A CLOSE-UP PHOTO TO POP UP INSTEAD OF LABELS?
+         Look at artwork 2 below: it has one extra line,
+           <img class="closeup" src="images/..." alt="...">
+         instead of the <div class="tags"> part. Copy that line into any piece.
+
+         TO REMOVE A PIECE: delete its whole block.
+         TO REORDER: move whole blocks up or down. -->
+
+    <figure class="paper">
+      <img src="images/artwork-1.jpg" alt="Describe artwork 1 here">
+      <div class="tags">
+        <span>Graphite</span>
+        <span>A4 paper</span>
+        <span>2026</span>
+      </div>
+      <figcaption>Title of artwork 1</figcaption>
+    </figure>
+
+    <figure class="paper">
+      <img src="images/artwork-2.jpg" alt="Describe artwork 2 here">
+      <!-- This piece pops up a CLOSE-UP photo when you hover.
+           EDIT: change the file name to your close-up picture (upload it to your images folder) -->
+      <img class="closeup" src="images/artwork-2-closeup.jpg" alt="Close-up detail of artwork 2">
+      <figcaption>Title of artwork 2</figcaption>
+    </figure>
+
+    <figure class="paper">
+      <img src="images/artwork-3.jpg" alt="Describe artwork 3 here">
+      <div class="tags">
+        <span>Ink</span>
+        <span>Sketchbook</span>
+        <span>2025</span>
+      </div>
+      <figcaption>Title of artwork 3</figcaption>
+    </figure>
+
+    <figure class="paper">
+      <img src="images/artwork-4.jpg" alt="Describe artwork 4 here">
+      <div class="tags">
+        <span>Colored pencil</span>
+        <span>2025</span>
+      </div>
+      <figcaption>Title of artwork 4</figcaption>
+    </figure>
+
+    <figure class="paper">
+      <img src="images/artwork-5.jpg" alt="Describe artwork 5 here">
+      <div class="tags">
+        <span>Gouache</span>
+        <span>Illustration</span>
+        <span class="red">Sold</span>
+      </div>
+      <figcaption>Title of artwork 5</figcaption>
+    </figure>
+
+    <figure class="paper">
+      <img src="images/artwork-6.jpg" alt="Describe artwork 6 here">
+      <div class="tags">
+        <span>Digital</span>
+        <span>Procreate</span>
+        <span>2026</span>
+      </div>
+      <figcaption>Title of artwork 6</figcaption>
+    </figure>
+
+    <!-- ========== YOUR ARTWORK ENDS HERE ========== -->
+
+  </main>
+
+  
   <script>
   // The wobbly hand-drawn loop. It overshoots where it started, like a real pen scribble.
   const scribblePath =
