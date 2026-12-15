@@ -11,11 +11,10 @@
   <!-- font-family:Verdana → every part of the page, including the menu, uses Verdana.
        sans-serif is the backup, since Verdana is a sans-serif font -->
 
-  <nav style="display:flex; justify-content:center; gap:1.5rem; padding:1.5rem 5%; border-bottom:1px solid #ddd;">
-    <!-- justify-content:center → centers the menu links in the bar -->
-    <a href="index.html">Home</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="about.html">About me</a>
+  <nav style="display:flex; justify-content:center; gap:1.5rem; padding:1.5rem 5%;">
+    <a href="index.html" style="text-decoration:none; color:inherit;">Home</a>
+    <a href="gallery.html" style="text-decoration:none; color:inherit;">Gallery</a>
+    <a href="about.html" style="text-decoration:none; color:inherit;">About me</a>
   </nav>
 
   <main style="min-height:calc(100vh - 5rem); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 10%;">
@@ -25,8 +24,8 @@
          align-items:center     → centers them left to right
          text-align:center      → centers the words if a line wraps
          padding:0 10%          → keeps text away from the edges on small screens -->
-    <h1 style="margin:0 0 1rem;">Karen J. Chen</h1>
-    <p style="margin:0;">Welcome to all to explore!</p>
+    <h1 style="margin:0 0 1rem; font-size:clamp(2.5rem, 8vw, 5.5rem);">Karen J. Chen</h1>
+    <p style="margin:0; font-size:clamp(1.25rem, 3vw, 2rem);">Welcome to all to explore!</p>
   </main>
 
 </body>
