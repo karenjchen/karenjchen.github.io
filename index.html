@@ -5,6 +5,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home | Karen J. Chen</title>
+
+  <style>
+  nav a {
+    position: relative;      /* lets the circle sit on top of the link */
+    padding: 0.4em 0.8em;    /* room around the word for the circle */
+  }
+
+  .scribble {
+    position: absolute;
+    inset: -30% -18%;        /* how far the circle reaches past the word (bigger = looser circle) */
+    width: 136%;
+    height: 160%;
+    pointer-events: none;    /* never blocks clicks */
+    overflow: visible;
+  }
+
+  .scribble path {
+    fill: none;
+    stroke: #e5533d;         /* circle color: try #222 for pencil-black, or any color you like */
+    stroke-width: 2.5;       /* line thickness */
+    stroke-linecap: round;
+    stroke-dasharray: 1;     /* these two lines hide the line until hover... */
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.5s ease-out;  /* ...and this is the drawing speed */
+  }
+
+  nav a:hover .scribble path {
+    stroke-dashoffset: 0;    /* on hover, the line draws itself in */
+  }
+</style>
+  
 </head>
 
 <div id="mouse-shadow" style="position:fixed; top:0; left:0; width:24px; height:24px; pointer-events:none; z-index:9999; opacity:0; transition:opacity 0.2s; filter:blur(1px);">
@@ -43,6 +74,20 @@
   }
 </script>
 
+<script>
+  // The wobbly hand-drawn loop. It overshoots where it started, like a real pen scribble.
+  const scribblePath =
+    'M 50 3 C 85 2, 98 12, 95 22 C 92 34, 60 38, 40 37 ' +
+    'C 15 36, 2 28, 4 18 C 6 8, 30 3, 58 5 C 70 6, 80 8, 84 11';
+
+  // Add the circle to every link in your nav
+  document.querySelectorAll('nav a').forEach((link) => {
+    link.insertAdjacentHTML('beforeend',
+      '<svg class="scribble" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="' + scribblePath + '" pathLength="1" vector-effect="non-scaling-stroke"/>' +
+      '</svg>');
+  });
+</script>
   
 <body style="margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Helvetica, sans-serif; background:#F2FOEF; color:#222;">
 
