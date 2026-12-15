@@ -1,41 +1,33 @@
-<!DOCTYPE html>                <!-- Tells the browser: "this is a modern HTML page" -->
-<html lang="en">               <!-- Starts the page. lang="en" says it's in English -->
+<!DOCTYPE html>
+<html lang="en">
 
-<head>                         
-  <meta charset="utf-8">       <!-- Lets special characters show correctly, like é, ©, emoji -->
+<head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-                               <!-- Makes the page fit phone screens instead of appearing tiny -->
-  <title>Home | Your Name</title>  <!-- The text in the browser tab -->
-</head>                       
+  <title>Home | Karen J. Chen</title>
+</head>
 
-<body style="margin:0; font-family: Verdana, serif; background:#fafaf7; color:#222;">
-  <!-- BODY: everything visitors see goes inside here.
-       style="..." sets the look of the whole page:
-       margin:0             → no blank gap around the edges of the window
-       font-family:Georgia  → uses the Georgia font (serif is the backup)
-       background:#fafaf7   → off-white page color
-       color:#222           → nearly black text -->
+<body style="margin:0; font-family:Verdana, sans-serif; background:hsl(191, 100%, 94%); color:#222;">
+  <!-- font-family:Verdana → every part of the page, including the menu, uses Verdana.
+       sans-serif is the backup, since Verdana is a sans-serif font -->
 
-  <nav style="margin:0 auto; display:flex; gap:1.5rem; padding:1.5rem 2rem; border-bottom:1px solid #ddd;">
-    <!-- NAV: your menu bar.
-         display:flex  → puts the links side by side in a row
-         gap:1.5rem    → space between the links
-         padding       → breathing room inside the bar (top/bottom, left/right)
-         border-bottom → thin light-gray line under the menu -->
-    <a href="index.html">Home</a>        <!-- A link: href is where it goes, "Home" is the word shown -->
-    <a href="gallery.html">Gallery</a>   <!-- Goes to your gallery page -->
-    <a href="about.html">About me</a>    <!-- Goes to your about page -->
-  </nav>                       <!-- End of the menu -->
+  <nav style="display:flex; justify-content:center; gap:1.5rem; padding:1.5rem 5%; border-bottom:1px solid #ddd;">
+    <!-- justify-content:center → centers the menu links in the bar -->
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="about.html">About me</a>
+  </nav>
 
-  <main style="margin:0 auto; padding:...10%;">
-    <!-- MAIN: the content of this page.
-         max-width:900px → content won't stretch wider than 900 pixels
-         margin:0 auto   → centers that content on the screen
-         padding:2rem    → space around the content -->
-    <h1 style="text-align:center; "Karen J. Chen</h1>    <!-- h1 = the biggest heading. Use one per page -->
-    <p style = "text-align:center; "Welcome to all to explore!</p> <!-- p = a paragraph of normal text -->
-    
-  </main>                      <!-- End of the content -->
+  <main style="min-height:calc(100vh - 5rem); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 10%;">
+    <!-- min-height:calc(100vh - 5rem) → main fills the screen height, minus the menu bar
+         display:flex + flex-direction:column → stacks the heading and text on top of each other
+         justify-content:center → centers them up and down
+         align-items:center     → centers them left to right
+         text-align:center      → centers the words if a line wraps
+         padding:0 10%          → keeps text away from the edges on small screens -->
+    <h1 style="margin:0 0 1rem;">Karen J. Chen</h1>
+    <p style="margin:0;">Welcome to all to explore!</p>
+  </main>
 
-</body>                       
-</html>                        
+</body>
+</html>
