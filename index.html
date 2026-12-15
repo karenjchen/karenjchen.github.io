@@ -2,9 +2,6 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home | Karen J. Chen</title>
 
   <style>
   nav a {
@@ -35,6 +32,10 @@
     stroke-dashoffset: 0;    /* on hover, the line draws itself in */
   }
 </style>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Karen J. Chen</title>
   
 </head>
 
@@ -74,20 +75,6 @@
   }
 </script>
 
-<script>
-  // The wobbly hand-drawn loop. It overshoots where it started, like a real pen scribble.
-  const scribblePath =
-    'M 50 3 C 85 2, 98 12, 95 22 C 92 34, 60 38, 40 37 ' +
-    'C 15 36, 2 28, 4 18 C 6 8, 30 3, 58 5 C 70 6, 80 8, 84 11';
-
-  // Add the circle to every link in your nav
-  document.querySelectorAll('nav a').forEach((link) => {
-    link.insertAdjacentHTML('beforeend',
-      '<svg class="scribble" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
-        '<path d="' + scribblePath + '" pathLength="1" vector-effect="non-scaling-stroke"/>' +
-      '</svg>');
-  });
-</script>
   
 <body style="margin:0; min-height:100vh; display:flex; flex-direction:column; font-family:Helvetica, sans-serif; background:#F2FOEF; color:#222;">
 
@@ -103,6 +90,21 @@
   <p style="margin:0; text-align:left; width:0; min-width:100%; font-size:clamp(1.25rem, 3vw, 2rem);">A corner of the internet</p>
 </div>
   </main>
+
+  <script>
+  // The wobbly hand-drawn loop. It overshoots where it started, like a real pen scribble.
+  const scribblePath =
+    'M 50 3 C 85 2, 98 12, 95 22 C 92 34, 60 38, 40 37 ' +
+    'C 15 36, 2 28, 4 18 C 6 8, 30 3, 58 5 C 70 6, 80 8, 84 11';
+
+  // Add the circle to every link in your nav
+  document.querySelectorAll('nav a').forEach((link) => {
+    link.insertAdjacentHTML('beforeend',
+      '<svg class="scribble" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="' + scribblePath + '" pathLength="1" vector-effect="non-scaling-stroke"/>' +
+      '</svg>');
+  });
+</script>
   
 </body>
 </html>
